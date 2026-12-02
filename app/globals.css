@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap');
+@import "tailwindcss";
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border: 3px solid #0a0a0a;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a2a;
+}
+::-webkit-scrollbar-button {
+  display: block;
+  height: 4px;
+  background: #0a0a0a;
+}
+
+/* Selection: terminal-style emerald highlight with dark text */
+::selection {
+  background: #34d399;
+  color: #06110c;
+  text-shadow: none;
+}
+::-moz-selection {
+  background: #34d399;
+  color: #06110c;
+  text-shadow: none;
+}
+
+html {
+  scrollbar-width: auto;
+  scrollbar-color: #1a1a1a #0a0a0a;
+  background-color: #0e0e0e;
+}
+
+/* ── Blog markdown renderer ────────────────────────────────────────────────── */
+.prose-blog {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 400;
+  color: #cccccc;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.prose-blog p {
+  margin: 0 0 0.45em;
+}
+
+.prose-blog h1,
+.prose-blog h2,
+.prose-blog h3 {
+  font-weight: 400;
+  color: #e5e5e5;
+  margin-top: 2.2em;
+  margin-bottom: 0.7em;
+  letter-spacing: 0.04em;
+}
+
+.prose-blog h1 { font-size: 1.35rem; }
+.prose-blog h2 { font-size: 1.15rem; }
+.prose-blog h3 { font-size: 1.05rem; color: #f5f5f5; }
+
+.prose-blog code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85em;
+  color: #d4d4d4;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.12em 0.4em;
+  border-radius: 4px;
+  overflow-wrap: break-word;
+}
+
+.prose-blog pre {
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 1em 1.25em;
+  overflow-x: auto;
+  margin: 1.25em 0 1.5em;
+  line-height: 1.6;
+}
+
+.prose-blog pre code {
+  font-family: "JetBrains Mono", monospace;
+  background: transparent;
+  padding: 0;
+  color: #d4d4d4;
+  font-size: 0.82em;
+  line-height: 1.6;
+  display: block;
+  white-space: pre;
+  border-radius: 0;
+}
+
+.prose-blog ul,
+.prose-blog ol {
+  padding-left: 1.4em;
+  margin-bottom: 1.4em;
+}
+
+.prose-blog ul { list-style-type: disc; }
+.prose-blog ol { list-style-type: decimal; }
+
+.prose-blog li {
+  margin-bottom: 0.4em;
+}
+
+.prose-blog blockquote {
+  border-left: 2px solid rgba(52, 211, 153, 0.3);
+  padding-left: 1.2em;
+  color: #737373;
+  margin: 1.6em 0;
+  font-style: italic;
+}
+
+.prose-blog a {
+  color: rgba(52, 211, 153, 0.7);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+
+.prose-blog a:hover {
+  color: rgba(52, 211, 153, 1);
+}
+
+.prose-blog hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin: 3.5em 0;
+}
+
+.prose-blog img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 2.5em auto;
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Tooltip terms ──────────────────────────────────────────────────────── */
+.tooltip-term {
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+  background-image: radial-gradient(circle, rgba(52, 211, 153, 0.7) 1px, transparent 1px);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  padding-bottom: 3px;
+}
+
+.tooltip-term::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  background: #171717;
+  color: #e5e5e5;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  padding: 0.5em 0.8em;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: normal;
+  width: max-content;
+  max-width: 260px;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 20;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.tooltip-term:hover::after,
+.tooltip-term:focus::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+/* ── FAQ / collapsible toggle ──────────────────────────────────────────────── */
+.prose-blog .faq {
+  border: 1px solid rgba(52, 211, 153, 0.15);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+  margin-bottom: 1.6em;
+  overflow: hidden;
+}
+
+.prose-blog .faq-checkbox {
+  display: none;
+}
+
+.prose-blog .faq-question {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  cursor: pointer;
+  padding: 0.75em 1.1em;
+  color: rgba(52, 211, 153, 0.85);
+  font-family: "Fira Code", monospace;
+  font-size: 0.78em;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.prose-blog .faq-question::before {
+  content: ">";
+  flex-shrink: 0;
+  color: rgba(52, 211, 153, 0.5);
+  font-weight: 500;
+}
+
+.prose-blog .faq-checkbox:checked ~ .faq-question::before {
+  content: "v";
+}
+
+.prose-blog .faq-question:hover {
+  color: rgba(52, 211, 153, 1);
+}
+
+.prose-blog .faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.15s ease-out;
+}
+
+.prose-blog .faq-content-inner {
+  overflow: hidden;
+  min-height: 0;
+  padding: 0 1.1em 0 2em;
+  font-size: 0.92em;
+}
+
+.prose-blog .faq-checkbox:checked ~ .faq-content {
+  grid-template-rows: 1fr;
+}
+
+.prose-blog .faq-checkbox:checked ~ .faq-content .faq-content-inner {
+  padding-bottom: 1em;
+  animation: faq-glow 0.6s ease-out forwards;
+}
+
+@keyframes faq-glow {
+  0% {
+    opacity: 0.4;
+    text-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+    filter: brightness(1.4);
+  }
+  100% {
+    opacity: 1;
+    text-shadow: none;
+    filter: brightness(1);
+  }
+}
+
+.prose-blog .faq-content-inner > p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Tree view ─────────────────────────────────────────────────────────────── */
+.prose-blog .tree-view {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(52, 211, 153, 0.12);
+  border-radius: 4px;
+  padding: 0.7em 1em;
+  margin-bottom: 1.6em;
+  font-family: "Fira Code", monospace;
+  font-size: 0.75em;
+  line-height: 1;
+  overflow-x: auto;
+}
+
+.prose-blog .tree-row {
+  padding: 0.12em 0;
+  padding-left: calc(var(--depth) * 1.2em);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  position: relative;
+}
+
+/* Root node styling */
+.prose-blog .tree-row[style*="--depth:0"] .tree-name {
+  color: rgba(52, 211, 153, 0.95);
+  font-weight: 500;
+}
+
+/* Vertical connector line */
+.prose-blog .tree-row:not([style*="--depth:0"])::before {
+  content: "";
+  position: absolute;
+  left: calc((var(--depth) - 1) * 1.2em + 0.4em);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(52, 211, 153, 0.15);
+}
+
+/* Horizontal connector line */
+.prose-blog .tree-row:not([style*="--depth:0"])::after {
+  content: "";
+  position: absolute;
+  left: calc((var(--depth) - 1) * 1.2em + 0.4em);
+  top: 50%;
+  width: 0.6em;
+  height: 1px;
+  background: rgba(52, 211, 153, 0.15);
+}
+
+.prose-blog .tree-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: #b0b0b0;
+  padding: 0.15em 0.3em;
+  border-radius: 2px;
+}
+
+.prose-blog .tree-icon {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  flex-shrink: 0;
+}
+
+.prose-blog .tree-folder::before {
+  content: "";
+  display: block;
+  width: 0.85em;
+  height: 0.65em;
+  background: rgba(52, 211, 153, 0.5);
+  border-radius: 0 2px 2px 2px;
+  margin-top: 0.1em;
+  clip-path: polygon(0 20%, 40% 20%, 45% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.prose-blog .tree-file::before {
+  content: "";
+  display: block;
+  width: 0.6em;
+  height: 0.75em;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 1px;
+  margin-top: 0.05em;
+  margin-left: 0.1em;
+}
+
+/* Highlighted items — use !!name!! in :::tree blocks */
+.prose-blog .tree-hl {
+  border: 1px solid rgba(255, 80, 80, 0.7);
+  border-radius: 3px;
+  padding: 0.15em 0.4em;
+}
+
+/* Collapsible tree folders */
+.prose-blog .tree-col-check {
+  display: none;
+}
+
+.prose-blog .tree-col-label {
+  cursor: pointer;
+}
+
+.prose-blog .tree-col-label::after {
+  content: "▾";
+  font-size: 0.7em;
+  color: rgba(52, 211, 153, 0.4);
+  margin-left: 0.4em;
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.prose-blog .tree-col-block .tree-col-check:not(:checked) ~ .tree-col-row .tree-col-label::after {
+  transform: rotate(-90deg);
+}
+
+.prose-blog .tree-col-content {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.15s ease-out;
+}
+
+.prose-blog .tree-col-block .tree-col-check:not(:checked) ~ .tree-col-content {
+  grid-template-rows: 0fr;
+}
+
+.prose-blog .tree-col-inner {
+  overflow: hidden;
+  min-height: 0;
+}
